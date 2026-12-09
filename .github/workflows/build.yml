@@ -16,22 +16,24 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install dependencies
-        run: brew install ldid
-
-      - name: Install Theos
         run: |
-          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
-          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+          brew install make ldid
 
-      - name: Build package
+      - name: Install RootHide Theos
         run: |
           export THEOS="$HOME/theos"
-          make clean
-          make package FINALPACKAGE=1
+          bash -c "$(curl -fsSL https://raw.githubusercontent.com/roothide/theos/master/bin/install-theos)"
+
+      - name: Build RootHide package
+        run: |
+          export THEOS="$HOME/theos"
+          export THEOS_PACKAGE_SCHEME=roothide
+          gmake clean
+          gmake package FINALPACKAGE=1
 
       - name: Upload DEB
         uses: actions/upload-artifact@v4
         with:
-          name: SmoothRender-DEB
+          name: SmoothRender-RootHide-DEB
           path: .theos/packages/*.deb
           if-no-files-found: error
