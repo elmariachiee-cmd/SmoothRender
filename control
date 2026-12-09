@@ -1,0 +1,9 @@
+Package: id.kangeko.smoothrender
+Name: SmoothRender
+Version: 1.2.0
+Architecture: iphoneos-arm
+Description: Conservative 60 Hz frame-pacing guard for iPhone 7.
+Maintainer: SmoothRender
+Author: SmoothRender
+Section: Tweaks
+Depends: mobilesubstrate
